@@ -6,15 +6,15 @@ A [Moirai](https://github.com/derrybirkett/moirai) fate agent. Lachesis scores *
 
 ## What it does
 
-| Dimension | Checks (v0.1.0 focused subset) |
+| Dimension | Checks |
 |---|---|
-| `quality` | **copy-strength** (does the opening lead with an outcome or a deliverable?) · dead-exports |
+| `quality` | **copy-strength** (does the opening lead with an outcome or a deliverable?) · dead-exports · oversized-files · stale-year-markers · component-drift |
 | `coverage` | missing-required-fields · thin-entries (empty/stub narrative fields) |
-| `coherence` | link-integrity · orphans |
+| `coherence` | link-integrity · orphans · ia-drift · copy-drift · metadata-consistency |
 
 Lachesis measures only what **exists**. Content that was never written is Clotho's gap, not a Lachesis finding — the moment it exists, even as an empty stub, its substance becomes Lachesis's to score.
 
-> **Scope note:** v0.1.0 is a focused subset. As the dimensions reach parity with Curator (quality) and Auditor (coherence), those agents are retired in favour of Lachesis. Until then, all three run side by side.
+> **Supersedes Curator + Auditor.** As of v0.2.0, Lachesis's `quality` dimension covers Curator's repo-wide code-debt scans and its `coherence` dimension covers Auditor's coherence checks (measured across the whole repo at HEAD, not per-PR-diff). Both agents are retired in favour of Lachesis.
 
 ## Install via Moirai
 

@@ -65,3 +65,88 @@ Orphan assets are noisy in large `public/` trees — only file when `coherence.o
 ### Suggested action
 
 > `<file>` exists but nothing links to it. Either wire it into the relevant index/nav, or remove it if it is abandoned.
+
+---
+
+## ia-drift
+
+Mismatches between routes, navigation, and indexes — the information architecture has drifted out of sync.
+
+### Detection
+
+- **Route not surfaced** — an `app/**/page.tsx` route (or a dynamic `[slug]` backed by content) that appears in **no** nav and **no** index page.
+- **Nav points at nothing** — a nav entry whose target route does not exist.
+- **Index out of sync** — an index/listing page missing entries that exist on disk, or listing entries that no longer exist.
+
+### Confidence
+
+- `high` — nav entry → a route that plainly does not exist; index lists a slug with no backing file.
+- `med` — a route that *might* be intentionally unlisted (utility/legal pages); prefer not to file unless clearly orphaned from the IA.
+
+### Evidence format
+
+```text
+- `app/work/recent/page.tsx` — route exists but appears in no nav or index
+- `components/Nav.tsx:24` — nav link "/approach/teams" → no such route
+```
+
+### Suggested action
+
+> The IA references and the filesystem disagree here. Reconcile: add the route to nav/index, fix the nav target, or remove the dangling entry.
+
+---
+
+## copy-drift
+
+Cross-document prose that has fallen out of sync — the coherence counterpart to the quality dimension's copy-strength.
+
+### Detection
+
+- **Removed/renamed entity still mentioned** — an identifier (client, product, slug, person) removed or renamed in one place but still referenced in prose elsewhere.
+- **Conflicting positioning** — the same thing described with materially different positioning across pages (e.g. a title or tagline that contradicts another page).
+- **Stale time-bound phrasing** — "currently", "recently", "this year" attached to facts older than ~6 months, or specific dates that have passed.
+- **Project copy-rule violations** — violations of copy rules the consuming repo declares (e.g. in `AGENTS.md`). Read those rules if present and check against them.
+
+### Confidence
+
+- `high` — a removed entity still named in prose; a clearly passed "currently" claim.
+- `med` — positioning that is *arguably* inconsistent; judgment call. Prefer not to file unless confident.
+
+### Evidence format
+
+```text
+- `app/about/page.tsx:31` — "currently leading the redesign" — work shipped 8 months ago
+- `content/case-studies/foo.mdx:12` — refers to "Acme" which was renamed "Beta" in range.json
+```
+
+### Suggested action
+
+> This prose has drifted from the current state / from copy elsewhere. Update it to match, or reconcile the conflicting positioning.
+
+---
+
+## metadata-consistency
+
+Structural coherence of frontmatter and identifiers (distinct from `coverage`, which checks whether required fields are *present*; this checks whether what is present is *well-formed and unique*).
+
+### Detection
+
+- **Malformed dates** — date fields that do not parse, or use an inconsistent format vs the rest of the corpus.
+- **Duplicate slugs or titles** — two entries sharing a slug (routing collision) or an identical title where uniqueness is expected.
+- **Inconsistent / duplicate tags** — tag values that are near-duplicates (`ux` vs `UX` vs `ux-research` used interchangeably) where a controlled vocabulary exists.
+
+### Confidence
+
+- `high` — duplicate slug (hard collision); unparseable date.
+- `med` — near-duplicate tags / title similarity; judgment call.
+
+### Evidence format
+
+```text
+- `content/case-studies/foo.mdx` + `bar.mdx` — both declare slug `foo` (routing collision)
+- `content/thoughts/baz.mdx:4` — `date: "Jan 2026"` does not match ISO format used elsewhere
+```
+
+### Suggested action
+
+> Normalise this metadata: make the date well-formed, dedupe the slug/title, or align the tag to the controlled vocabulary.

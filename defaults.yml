@@ -21,6 +21,15 @@ quality:
   dead_exports:
     enabled: true
     threshold: 3
+  oversized_files:
+    enabled: true
+    line_threshold: 400
+    symbol_threshold: 5
+  stale_markers:
+    enabled: true
+    year_cutoff: 2
+  component_drift:
+    enabled: true
 
 coverage:
   content_types: []        # e.g. [{ name: case study, location: content/case-studies, required_fields: [...] }]
@@ -30,6 +39,9 @@ coverage:
 coherence:
   link_integrity: true
   orphans: true
+  ia_drift: true
+  copy_drift: true
+  metadata: true
   asset_roots: []          # empty = skip loose-asset orphan checks
 
 scan_paths:

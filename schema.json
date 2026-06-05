@@ -71,6 +71,30 @@
             "enabled": { "type": "boolean" },
             "threshold": { "type": "integer", "minimum": 1, "description": "Minimum unused exports in one file to qualify." }
           }
+        },
+        "oversized_files": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "line_threshold": { "type": "integer", "minimum": 1, "description": "Minimum line count to consider (default 400)." },
+            "symbol_threshold": { "type": "integer", "minimum": 1, "description": "Minimum exported-symbol count to consider (default 5)." }
+          }
+        },
+        "stale_markers": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "year_cutoff": { "type": "integer", "minimum": 0, "description": "Flag year markers in date/data fields this many years old or older." }
+          }
+        },
+        "component_drift": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" }
+          }
         }
       }
     },
@@ -110,6 +134,9 @@
       "properties": {
         "link_integrity": { "type": "boolean" },
         "orphans": { "type": "boolean" },
+        "ia_drift": { "type": "boolean" },
+        "copy_drift": { "type": "boolean" },
+        "metadata": { "type": "boolean" },
         "asset_roots": {
           "type": "array",
           "items": { "type": "string" },

@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.2.0 — 2026-06-05
+
+Full parity with Curator and Auditor — Lachesis now supersedes both.
+
+- **quality** gains: `oversized-files`, `stale-year-markers`, `component-drift` (duplicate/deprecated components, inline styles vs design tokens)
+- **coherence** gains: `ia-drift` (nav/route/index mismatches), `copy-drift` (stale entities, conflicting positioning, stale time-bound phrasing, project copy-rule violations), `metadata-consistency` (malformed dates, duplicate slugs/titles, inconsistent tags)
+- Coherence is measured across the **whole repo at HEAD** — a strict superset of Auditor's schedule-mode (per-PR) coherence
+- New config toggles for each check; all enabled by default
+- **Curator and Auditor are retired** in the consuming repo in favour of Lachesis
+
+### Still deferred
+
+- PR-diff mode (per-PR latency). Not required for retirement — both predecessors ran in schedule mode, which whole-repo measurement supersedes.
+
 ## v0.1.0 — 2026-06-05
 
 Initial release — focused subset of the three-dimension architecture.

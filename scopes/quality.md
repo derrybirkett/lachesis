@@ -78,3 +78,70 @@ File only if **≥ `quality.dead_exports.threshold` unused exports in a single f
 ```
 - `lib/foo.ts:42` — `formatThing` (no imports found; not a framework or MDX export)
 ```
+
+---
+
+## oversized-files
+
+Files large enough that they likely hold multiple separable concerns.
+
+### Detection
+
+For each file in `scan_paths`, flag where **line count > `quality.oversized_files.line_threshold`** (default 400) **AND exported-symbol count > `quality.oversized_files.symbol_threshold`** (default 5). Both must hold — a 600-line file with 2 exports is a data/config file, not a split candidate.
+
+### LLM verification
+
+- **Framework-shaped?** Next.js `page.tsx`/`layout.tsx` legitimately combine route logic → lower confidence.
+- **Exports cluster into 2+ cleanly separable concerns?** Yes → `high`; possible-but-judgment → `med`; one concern → skip.
+- **Data/config file?** (large constant arrays/objects) → skip.
+
+### Evidence format
+
+```
+- `components/work/CaseStudyPage.tsx` — 520 lines, 8 exports; clusters: prose-rendering / page-structure / navigation
+```
+
+---
+
+## stale-year-markers
+
+Stale year references in **date/data fields** (the placeholder/TBD half of this check lives in `coverage → thin-entries`; do not double-file).
+
+### Detection
+
+Grep content/data for year markers `quality.stale_markers.year_cutoff` years or more before the current year (default 2 → in 2026, flag ≤ 2024).
+
+### LLM verification
+
+- Year in a **frontmatter date field** that is stale → flag (`high`).
+- Year in **historical prose** ("In 2022, we launched…") → skip (it is a fact, not staleness).
+
+### Evidence format
+
+```
+- `content/certs/index.ts:12` — `date: "2023-01-01"` (date field 3+ years old)
+```
+
+---
+
+## component-drift
+
+Pattern-level quality smells in the component layer.
+
+### Detection (read + grep across `scan_paths`)
+
+- **Duplicate components** — two components doing the same job (same shape/props/output under different names).
+- **Deprecated components still in use** — a component marked deprecated (comment/JSDoc/`@deprecated`) still imported somewhere.
+- **Inline styles where a design token exists** — hardcoded colours/spacing/typography that duplicate a token in the design system (e.g. inline hex where a token variable exists).
+
+### Confidence
+
+- `high` — clear duplication or a `@deprecated` symbol with live imports.
+- `med` — plausible duplication needing refactor judgment; inline value that *might* map to a token. Prefer not to file `med` unless `min_confidence` is `low`.
+
+### Evidence format
+
+```
+- `components/Button.tsx` + `components/CTA.tsx` — same job (label + href + variant); consider consolidating
+- `components/Hero.tsx:88` — inline `#0e8a16` duplicates token `--color-accent`
+```
