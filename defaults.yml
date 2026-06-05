@@ -1,0 +1,54 @@
+dry_run: false
+max_issues_per_run: 8
+min_confidence: med
+dedup_window_days: 30
+
+# Lachesis measures existing content. It is inert until the consuming repo
+# declares its content types, fields, and copy rubric. Defaults ship the
+# dimensions on but with empty targets, so a fresh install files nothing
+# until opted in.
+
+dimensions:
+  quality: true
+  coverage: true
+  coherence: true
+
+quality:
+  copy_strength:
+    enabled: true
+    rubric_path: ""        # e.g. docs/FEEDBACK.md
+    fields: []             # e.g. [{ location: content/case-studies, field: headlineSentence }]
+  dead_exports:
+    enabled: true
+    threshold: 3
+
+coverage:
+  content_types: []        # e.g. [{ name: case study, location: content/case-studies, required_fields: [...] }]
+  thin_fields: []          # e.g. [outcome, headlineSentence, background, summary]
+  stub_min_chars: 40
+
+coherence:
+  link_integrity: true
+  orphans: true
+  asset_roots: []          # empty = skip loose-asset orphan checks
+
+scan_paths:
+  - content/
+  - app/
+  - components/
+  - lib/
+  - docs/
+
+exclude_paths:
+  - node_modules/
+  - .next/
+  - dist/
+  - build/
+
+labels:
+  base:
+    - lachesis
+  per_dimension:
+    quality: lachesis:quality
+    coverage: lachesis:coverage
+    coherence: lachesis:coherence

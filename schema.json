@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/derrybirkett/lachesis/schema.json",
+  "title": "Lachesis agent config",
+  "description": "Configuration for the lachesis fate agent. Place at .github/agents/lachesis/config.yml in the consuming repo. Unset fields fall back to defaults.yml. Lachesis measures existing content; it is driven entirely by the content types, fields, and rubric declared here.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "dry_run": {
+      "type": "boolean",
+      "description": "If true, write the scorecard but file no issues."
+    },
+    "max_issues_per_run": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Hard cap on issues filed per run. Lowest-scoring findings first if the cap is hit."
+    },
+    "min_confidence": {
+      "type": "string",
+      "enum": ["high", "med", "low"],
+      "description": "Minimum confidence required to file an issue."
+    },
+    "dedup_window_days": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Skip filing if a matching [lachesis] issue was closed within this many days."
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Which measurement dimensions are enabled.",
+      "properties": {
+        "quality":   { "type": "boolean" },
+        "coverage":  { "type": "boolean" },
+        "coherence": { "type": "boolean" }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "copy_strength": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "rubric_path": {
+              "type": "string",
+              "description": "Path to the copy rubric Lachesis judges against (e.g. docs/FEEDBACK.md)."
+            },
+            "fields": {
+              "type": "array",
+              "description": "Per content type, which opening field holds the copy to assess.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["location", "field"],
+                "properties": {
+                  "location": { "type": "string", "description": "Content directory or data file." },
+                  "field": { "type": "string", "description": "The opening/headline field to score (e.g. headlineSentence, background)." }
+                }
+              }
+            }
+          }
+        },
+        "dead_exports": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "threshold": { "type": "integer", "minimum": 1, "description": "Minimum unused exports in one file to qualify." }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "content_types": {
+          "type": "array",
+          "description": "Content types whose entries must carry required fields.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "location", "required_fields"],
+            "properties": {
+              "name": { "type": "string" },
+              "location": { "type": "string" },
+              "required_fields": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "thin_fields": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Narrative fields that, when present but empty or stub-length, count as thin."
+        },
+        "stub_min_chars": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "A non-empty narrative field below this length is treated as a stub."
+        }
+      }
+    },
+    "coherence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "link_integrity": { "type": "boolean" },
+        "orphans": { "type": "boolean" },
+        "asset_roots": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Content-bearing asset directories to check for orphan assets. Empty = skip loose-asset orphan checks."
+        }
+      }
+    },
+    "scan_paths": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Paths Lachesis reads, relative to repo root."
+    },
+    "exclude_paths": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Paths to always exclude."
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "base": { "type": "array", "items": { "type": "string" } },
+        "per_dimension": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    }
+  }
+}
