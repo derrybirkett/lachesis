@@ -12,6 +12,7 @@ dimensions:
   quality: true
   coverage: true
   coherence: true
+  stale_branches: false    # opt-in; requires protected_branches list
 
 quality:
   copy_strength:
@@ -57,6 +58,11 @@ exclude_paths:
   - dist/
   - build/
 
+stale_branches:
+  stale_branch_days: 14
+  protected_branches:
+    - main
+
 labels:
   base:
     - lachesis
@@ -64,3 +70,4 @@ labels:
     quality: lachesis:quality
     coverage: lachesis:coverage
     coherence: lachesis:coherence
+    stale_branches: lachesis:stale-branch

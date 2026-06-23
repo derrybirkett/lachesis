@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.0 — 2026-06-23
+
+- **stale_branches** dimension — detects remote branches inactive past `stale_branch_days` with no open PR; files `[lachesis] stale-branch: <branch>` issues labelled `lachesis:stale-branch` for Atropos to act on
+- New `scopes/stale_branches.md` — full detection logic (fetch-prune, open-PR check, age computation, dedup)
+- `defaults.yml` — `stale_branches` block with `stale_branch_days: 14` and `protected_branches: [main]`; dimension off by default (opt-in)
+- `schema.json` — `stale_branches` in `dimensions` object; new top-level `stale_branches` config block
+- Scorecard gains `stale_branches` row
+
 ## v0.2.0 — 2026-06-05
 
 Full parity with Curator and Auditor — Lachesis now supersedes both.

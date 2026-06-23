@@ -17,6 +17,7 @@ Read your consuming repo's config at `$AGENT_CONFIG_PATH` before doing anything.
    - `quality` (if `dimensions.quality`) — `scopes/quality.md`
    - `coverage` (if `dimensions.coverage`) — `scopes/coverage.md`
    - `coherence` (if `dimensions.coherence`) — `scopes/coherence.md`
+   - `stale_branches` (if `dimensions.stale_branches`) — `scopes/stale_branches.md`
 4. **Score and collect.** For every node assessed, record a per-dimension rating (`strong` / `adequate` / `weak`). Collect all `weak` (and borderline) findings before deciding what to file.
 5. **Filter for signal.** Drop anything you would hedge on. Keep findings at or below the bar.
 6. **File issues** (unless `dry_run`), deduped, capped at `max_issues_per_run` — lowest-scoring first.
@@ -47,6 +48,8 @@ gh issue create \
   --label "lachesis" --label "lachesis:<dimension>"
 ```
 
+For `stale_branches` findings, use `lachesis:stale-branch` as the dimension label (not `lachesis:stale_branches`). The scope file (`scopes/stale_branches.md`) defines the exact title format and body template.
+
 Stop after `max_issues_per_run` issues. List any deferred findings in the scorecard.
 
 ## Scorecard format
@@ -56,11 +59,12 @@ Write to `$GITHUB_STEP_SUMMARY`:
 ```markdown
 # Lachesis Scorecard — <YYYY-MM-DD>
 
-| Dimension | Nodes assessed | strong | adequate | weak | Issues filed |
+| Dimension      | Nodes assessed | strong | adequate | weak | Issues filed |
 |---|---|---|---|---|---|
-| quality   | 8 | 3 | 3 | 2 | 2 |
-| coverage  | 8 | 5 | 2 | 1 | 1 |
-| coherence | — | — | — | 0 | 0 |
+| quality        | 8 | 3 | 3 | 2 | 2 |
+| coverage       | 8 | 5 | 2 | 1 | 1 |
+| coherence      | — | — | — | 0 | 0 |
+| stale_branches | 12 | — | — | 3 | 3 |
 
 ## Lowest-scoring nodes
 - `content/case-studies/foo.mdx` — quality: weak (headline leads with deliverable)

@@ -31,9 +31,10 @@
       "additionalProperties": false,
       "description": "Which measurement dimensions are enabled.",
       "properties": {
-        "quality":   { "type": "boolean" },
-        "coverage":  { "type": "boolean" },
-        "coherence": { "type": "boolean" }
+        "quality":         { "type": "boolean" },
+        "coverage":        { "type": "boolean" },
+        "coherence":       { "type": "boolean" },
+        "stale_branches":  { "type": "boolean", "description": "Opt-in. Detect remote branches inactive past the threshold with no open PR." }
       }
     },
     "quality": {
@@ -153,6 +154,23 @@
       "type": "array",
       "items": { "type": "string" },
       "description": "Paths to always exclude."
+    },
+    "stale_branches": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Configuration for the stale_branches dimension. Only used when dimensions.stale_branches is true.",
+      "properties": {
+        "stale_branch_days": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Days of inactivity (no commits) before a branch is considered stale."
+        },
+        "protected_branches": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Branch names that are never flagged regardless of inactivity."
+        }
+      }
     },
     "labels": {
       "type": "object",
